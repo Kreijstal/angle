@@ -25,7 +25,9 @@
 #    include <zstd.h>
 #endif
 
+#ifndef USE_SYSTEM_ZLIB
 #define USE_SYSTEM_ZLIB
+#endif
 #include "compression_utils_portable.h"
 
 namespace gl

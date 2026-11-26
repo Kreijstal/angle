@@ -35,7 +35,11 @@ if (angle_enable_d3d11) {
   angle_source_set("angle_d3d11_backend") {
     sources = d3d11_backend_sources
 
-    libs = [ "dxguid.lib" ]
+    if (is_mingw) {
+      libs = [ "dxguid" ]
+    } else {
+      libs = [ "dxguid.lib" ]
+    }
 
     public_deps = [ ":angle_d3d_shared" ]
     public_configs = [ ":angle_d3d11_backend_config" ]
