@@ -18,7 +18,9 @@ namespace vk
 void *OpenLibVulkan()
 {
     constexpr const char *kLibVulkanNames[] = {
-#if defined(ANGLE_PLATFORM_WINDOWS)
+#if defined(__MINGW32__) && !defined(ANGLE_USE_CUSTOM_LIBVULKAN)
+        "..\\..\\bin\\vulkan-1.dll",
+#elif defined(ANGLE_PLATFORM_WINDOWS)
         "vulkan-1.dll",
 #elif defined(ANGLE_PLATFORM_APPLE)
         "libvulkan.dylib", "libvulkan.1.dylib", "libMoltenVK.dylib",
@@ -34,11 +36,11 @@ void *OpenLibVulkan()
 
     constexpr SearchType kSearchTypes[] = {
 // On Android and Fuchsia we use the system libvulkan.
-#if defined(ANGLE_USE_CUSTOM_LIBVULKAN)
+#if defined(ANGLE_USE_CUSTOM_LIBVULKAN) || defined(__MINGW32__)
         SearchType::ModuleDir,
 #else
         SearchType::SystemDir,
-#endif  // defined(ANGLE_USE_CUSTOM_LIBVULKAN)
+#endif
     };
 
     for (angle::SearchType searchType : kSearchTypes)
