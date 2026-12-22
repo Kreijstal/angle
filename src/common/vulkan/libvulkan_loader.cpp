@@ -18,8 +18,8 @@ namespace vk
 void *OpenLibVulkan()
 {
     constexpr const char *kLibVulkanNames[] = {
-#if defined(__MINGW32__) && !defined(ANGLE_USE_CUSTOM_LIBVULKAN)
-        "..\\..\\bin\\vulkan-1.dll",
+#if defined(ANGLE_MINGW_VULKAN_LOADER)
+        ANGLE_MINGW_VULKAN_LOADER,
 #elif defined(ANGLE_PLATFORM_WINDOWS)
         "vulkan-1.dll",
 #elif defined(ANGLE_PLATFORM_APPLE)
